@@ -14,6 +14,8 @@ class HuespedModel(models.Model):
     class Meta:
         managed = False
         db_table = "huespedes"
+        verbose_name = "huésped"
+        verbose_name_plural = "huéspedes"
 
     def __str__(self):
         return f"{self.nombre} ({self.documento})"

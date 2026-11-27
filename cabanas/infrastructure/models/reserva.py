@@ -32,6 +32,8 @@ class ReservaModel(models.Model):
     class Meta:
         managed = False
         db_table = "reservas"
+        verbose_name = "reserva"
+        verbose_name_plural = "reservas"
 
     def __str__(self):
         return f"Reserva {self.id} - {self.estado}"

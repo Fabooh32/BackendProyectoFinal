@@ -10,6 +10,8 @@ class ServicioExtraModel(models.Model):
     class Meta:
         managed = False
         db_table = "servicios_extra"
+        verbose_name = "servicio extra"
+        verbose_name_plural = "servicios extra"
 
     def __str__(self):
         return self.nombre

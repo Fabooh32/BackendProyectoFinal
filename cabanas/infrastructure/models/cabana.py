@@ -14,6 +14,8 @@ class CabanaModel(models.Model):
     class Meta:
         managed = False
         db_table = "cabanas"
+        verbose_name = "cabaña"
+        verbose_name_plural = "cabañas"
 
     def __str__(self):
         return f"{self.codigo} - {self.nombre}"

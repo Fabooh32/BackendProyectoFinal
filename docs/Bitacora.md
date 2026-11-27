@@ -7,7 +7,7 @@ Una entrada por semana : qque se hizo, archivos, problemas, soluciones, etc. cad
 ## Semana 1 · Diseño, base de datos y conexión
 ### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
 
-- **Quse hizo** Se escribio la parte principal del backend con archivos SQL, incersion de las tablas, creacion de entorno y dependencias, crear el proyecto de "cabanas" con la config. 
+- **Que se hizo** Se escribio la parte principal del backend con archivos SQL, incersion de las tablas, creacion de entorno y dependencias, crear el proyecto de "cabanas" con la config. 
 -               de routers y settings en base a la evaluacion anterior, pero con el modelo de "cabanas", y la prueba de la BD's
 
 - **Archivos** cabanas / cabanas_proyect / docs / sql / Archivos de configuricion
@@ -24,7 +24,7 @@ Una entrada por semana : qque se hizo, archivos, problemas, soluciones, etc. cad
 ## Semana 2 ·  Capas hexagonales de las entidades maestras
 ### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
 
-- **Quse hizo** 
+- **Que se hizo** 
 -Creación de Entidades de dominio y puertos de las cinco tablas
 -Excepciones de negocio
 -CRUD de 3 entidades maestras (cabanas, huespedes y servicio_extra)
@@ -37,3 +37,26 @@ Una entrada por semana : qque se hizo, archivos, problemas, soluciones, etc. cad
 - **Soluciones** inits de carpetas como paquete de Python; inits en archivos como paquetes pyhton, y agrupador de clases (utilizado para el import de use_cases)
 
 - **Reflexion Final** Creacion de la capa hexagonal maestra y sus dataclasses para implemetacion del negocio en una fase inicial
+
+
+
+## Semana 3 ·  Entidad principal, reglas de negocio y seguridad
+### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
+
+- **Que se hizo** 
+-Creacion CRUD de las 5 entidades, reserva con sus transacciones de estado y reglas de negocio en casos de uso y cada uno de sus estados con cookie HttpOnly y CSRF.
+-Panel de administracion
+-Creacion de superusuario y usuario con sus respectivos permisos 
+
+- **Archivos** 
+adaptadores/seguridad.py, application/use_cases/detalle_servicio_use_cases.py con reserva_use_cases.py, application/exceptions.py, domain/repositories/__init__.py, domain/repositories/detalle_servicio_repository.py y unidad_trabajo.py, infrastructure/cabana.py, infrastructure/detalle_servicio.py, infrastructure/huesped.py, infrastructure/reserva.py, infrastructure/servicio_extra.py, infrastructure/repositories/detalle_servicio_repository.py, infrastructure/repositories/reserva_repository, infrastructure/di.py, infrastructure/unidad_trabajo.py, management/commands/crear_roles.py con sus __init__.py, migrations/admin.py, migrations/models.py, cabanas_project/autenticacion.py, cabanas_project/auth_views.py, README.md admin
+
+- **Problemas** 
+Dificultad para establecer y entender las transacciones de estado, y separacion de facultades de los distintos tipos de usuarios(superusuario, administrador y usuario) sobre la base de datos.
+
+- **Soluciones** 
+Se consulto a la IA para obtencion de informacion junto con entendimiento de conceptos de los estados transaccionales y poder separar permisos de caracter critico de un administrador del sistema, y un usuario (recepcionista en este caso), estableciendo los estados transaccionales de la reserva realizada por cada tipo de usuario, lo que permitio crear la separacion de roles por de "administrador" y "recepcionista" (adaptadores/seguridad.py) con la carpeta para administrarlos junto con las entidades (migrations/admin.py, migrations/models.py); management/commands/crear_roles.py y las vistas en cabanas_project/auth_views con cookie HttpOnly y CSRF, asegurando integridad basica
+
+
+- **Reflexion Final** 
+Creacion de entidad principal con detalle transaccional, Reglas de negocio integradas en casos de uso, Panel de administracion y usuarios, separados por rol y verificados con con cookie HttpOnly y CSRF; mejorar entendimiento de como se integran

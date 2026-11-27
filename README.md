@@ -1,13 +1,12 @@
-# Resumen general para levantar BD's
-1. Descomprime en el Escritorio y entra a la carpeta con manage.py
-2. Revisa Python 3.12+ (si falla, usa py): python --version
-3. Pruebar red a Oracle (debe decir True): Test-NetConnection db.freesql.com -Port 1521
-4. Crear entorno: python -m venv entorno
-5. Habilitar scripts (debe verse (entorno)): Set-ExecutionPolicy -Scope Process RemoteSigned; entorno\Scripts\activate ó .\entorno\Scripts\Activate.ps1
-6. Instala dependencias: pip install -r requirements.txt
-7. Confirmar Django 5.2: python -m django --version
-8. Prueba la conexión (debe decir 0 issues): python manage.py check --database negocio
-9. Inspeccionar la base de datos: python manage.py inspectdb --database negocio clientes categorias productos ventas detalle_venta
+# Resumen general para levantar el proyecto
+1. Crear entorno: python -m venv entorno
+2. Habilitar scripts (debe verse (entorno)): Set-ExecutionPolicy -Scope Process RemoteSigned; entorno\Scripts\activate ó .\entorno\Scripts\Activate.ps1
+3. Instalar las dependencias: pip install -r requirements.txt
+4. Seguridad de Django en .env: python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
+4. Probar la conexión a al BD's (debe decir 0 issues): python manage.py check --database negocio
+5. Inspeccionar la base de datos: python manage.py inspectdb --database negocio cabanas detalle_servicio huespedes reservas servicios_extra
+
+# Guia Paso a Paso para levantar el backend de cabanas
 
 # 1- Levantar el Backend
 
@@ -29,6 +28,9 @@ pip install -r requirements.txt
 PRUEBAS DJANGO (OPCIONAL)
 Confirmar Django 5.2: python -m django --version
 
+Seguridad de Django:
+En .env: python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
+
 python manage.py migrate
 (migracion de modelo de datos para usuarios)
 
@@ -40,6 +42,20 @@ python manage.py runserver
 
 # 2- Crear el superusuario/token
 
+Para crear los roles de admin_bosque/recepcion_bosque 
+(ambos tiene la misma clave para el contexto academico = Bosque2026! ):
+
+python manage.py crear_roles
+
+usuario: admin_bosque
+password: Bosque2026!
+
+usuario: recepcion_bosque
+password: Bosque2026!
+
+----------------------------------------------------
+
+(Si no funciona, provisionalmente usar el siguiente)
 python manage.py createsuperuser
 	usuario: user
 	password: 1234

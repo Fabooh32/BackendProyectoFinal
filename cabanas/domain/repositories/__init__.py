@@ -14,3 +14,5 @@ from .huesped_repository import HuespedRepository
 from .cabana_repository import CabanaRepository
 from .servicio_extra_repository import ServicioExtraRepository
 from .reserva_repository import ReservaRepository
+from .detalle_servicio_repository import DetalleServicioRepository
+from .unidad_trabajo import UnidadDeTrabajo

@@ -20,6 +20,9 @@ class DuplicadoError(Exception):
 class ReglaNegocioError(Exception):
     """La operacion no esta permitida por una regla de negocio -> Error 409"""
 
+class PermisoDenegadoError(Exception):
+    """El rol del usuario no puede hacer esta accion -> 403"""
+
 
 # --- Huespedes ---
 class HuespedNoEncontradoError(NoEncontradoError):
@@ -67,4 +70,50 @@ class NombreServicioDuplicadoError(DuplicadoError):
 class ServicioEnUsoError(ReglaNegocioError):
     """No se borra un servicio que ya fue contratado en una reserva."""
 
+
+# --- Reservas (las usan los casos de uso de la entidad principal)
+class ReservaNoEncontradaError(NoEncontradoError):
+    pass
+
+
+class FechasCruzadasError(ReglaNegocioError):
+    """R1: la cabana ya tiene una reserva no cancelada en esas fechas."""
+
+
+class CapacidadExcedidaError(ReglaNegocioError):
+    """R2: hay mas personas que la capacidad de la cabana."""
+
+
+class EstadiaMinimaError(ReglaNegocioError):
+    """R3: la estadia no llega al minimo de 2 noches."""
+
+
+class ReservaInvalidaError(ReglaNegocioError):
+    """Fechas invertidas, servicio repetido en la misma reserva..."""
+
+
+class CambioEstadoInvalidoError(ReglaNegocioError):
+    """Transicion de estado no permitida (por ejemplo, cancelada -> confirmada)."""
+
+
+class ReservaNoEliminableError(ReglaNegocioError):
+    """Solo se pueden eliminar reservas en estado pendiente."""
+
+
+class ReservaNoModificableError(ReglaNegocioError):
+    """Las lineas de servicio solo se cambian mientras la reserva esta pendiente."""
+
+
+# --- Detalle de la reserva (lineas de servicios extra)
+class DetalleNoEncontradoError(NoEncontradoError):
+    """La reserva no tiene una linea con ese servicio."""
+
+
+class DetalleDuplicadoError(DuplicadoError):
+    """El servicio ya esta en la reserva (la clave es la pareja reserva + servicio)."""
+
+
+# --- Permisos por rol (los detecta el caso de uso, no la vista)
+class CancelacionNoPermitidaError(PermisoDenegadoError):
+    """El recepcionista no puede cancelar una reserva ya confirmada."""
 

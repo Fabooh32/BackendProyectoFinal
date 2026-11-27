@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,16 +21,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Credenciales de la base en .env (ver .env.example)
 load_dotenv(BASE_DIR / ".env")
 
+
+def _requerida(nombre):
+    """Lee una variable del .env y, si falta o esta vacia, avisa QUE falta.
+    (Sin esto, un .env vacio produce errores confusos como DPY-3001 de Oracle.)"""
+    valor = os.getenv(nombre, "").strip()
+    if not valor:
+        raise ImproperlyConfigured(
+            f"Falta la variable {nombre} en el archivo .env "
+            f"(copia .env.example a .env y completalo con tus datos de FreeSQL)."
+        )
+    return valor
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-wrf&7+^rci=vrw85r0_q2@r3mtm=1o)l^78(@r0z8ur^d8g3ys'
+# La clave secreta y DEBUG viven en el .env (que nunca se sube a git)
+SECRET_KEY = _requerida("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False").strip().lower() in ("1", "true", "yes")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
 
 
 # Application definition
@@ -94,9 +106,9 @@ DATABASES = {
         'ENGINE': 'django.db.backends.oracle',
         # Oracle se identifica por "servidor:puerto/servicio" (Easy Connect).
         # HOST y PORT van vacios porque ya estan dentro de NAME.
-        'NAME': f"{os.environ['DB_HOST']}:{os.getenv('DB_PORT','1521')}/{os.environ['DB_SERVICE']}",
-        'USER': os.environ["DB_USER"],
-        'PASSWORD': os.environ["DB_PASSWORD"],
+        'NAME': f"{_requerida('DB_HOST')}:{os.getenv('DB_PORT', '1521')}/{_requerida('DB_SERVICE')}",
+        'USER': _requerida("DB_USER"),
+        'PASSWORD': _requerida("DB_PASSWORD"),
         'HOST': '',
         'PORT': '',
         'OPTIONS': {
@@ -132,7 +144,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-cl'
+LANGUAGE_CODE = 'es-cl'
 
 TIME_ZONE = 'America/Santiago'
 

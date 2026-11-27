@@ -29,6 +29,8 @@ class DetalleServicioModel(models.Model):
     class Meta:
         managed = False
         db_table = "detalle_servicio"
+        verbose_name = "línea de servicio"
+        verbose_name_plural = "líneas de servicio"
 
     def __str__(self):
         return f"Reserva {self.reserva_id} - servicio {self.servicio_id} x {self.cantidad}"
