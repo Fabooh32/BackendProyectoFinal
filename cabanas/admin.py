@@ -52,8 +52,7 @@ class ServicioExtraAdmin(admin.ModelAdmin):
 
 @admin.register(ReservaModel)
 class ReservaAdmin(admin.ModelAdmin):
-    list_display = ("id", "huesped", "cabana", "fecha_llegada", "fecha_salida",
-                    "n_personas", "total", "estado", "lineas")
+    list_display = ("id", "huesped", "cabana", "fecha_llegada", "fecha_salida", "n_personas", "total", "estado", "lineas")
     list_display_links = ("id",)
     list_filter = ("estado", "cabana", "fecha_llegada")
     search_fields = ("huesped__nombre", "huesped__documento", "cabana__codigo", "cabana__nombre")

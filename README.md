@@ -2,9 +2,11 @@
 1. Crear entorno: python -m venv entorno
 2. Habilitar scripts (debe verse (entorno)): Set-ExecutionPolicy -Scope Process RemoteSigned; entorno\Scripts\activate ó .\entorno\Scripts\Activate.ps1
 3. Instalar las dependencias: pip install -r requirements.txt
-4. Seguridad de Django en .env: python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
+4. Seguridad de Django como SecretKey en .env: python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
 4. Probar la conexión a al BD's (debe decir 0 issues): python manage.py check --database negocio
 5. Inspeccionar la base de datos: python manage.py inspectdb --database negocio cabanas detalle_servicio huespedes reservas servicios_extra
+6. Migrar modelo de datos (omitidos los 5 de SQL con managed: False): python manage.py migrate
+7. Crear admin/recepcion: python manage.py crear_roles
 
 # Guia Paso a Paso para levantar el backend de cabanas
 
