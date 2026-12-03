@@ -25,12 +25,23 @@ admin.site.index_title = "Administración del complejo"
 
 @admin.register(HuespedModel)
 class HuespedAdmin(admin.ModelAdmin):
-    list_display = ("id", "documento", "nombre", "email", "telefono", "pais", "fecha_registro")
+    list_display = ("id", "documento", "nombre", "email", "telefono", "pais")
     list_display_links = ("id", "documento")
     list_filter = ("pais",)
     search_fields = ("documento", "nombre", "email")
     ordering = ("id",)
-    readonly_fields = ("fecha_registro",)
+
+    def get_readonly_fields(self, request, obj=None):
+        if request.user.is_superuser and obj is not None:
+            return ("fecha_registro",)
+
+        return ()
+
+    def get_exclude(self, request, obj=None):
+        if obj is None or not request.user.is_superuser:
+            return ("fecha_registro",)
+
+        return ()
 
 
 @admin.register(CabanaModel)
