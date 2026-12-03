@@ -27,7 +27,7 @@ Cabañas del complejo
 | `descripcion` | CLOB                  | Sí     | —                                                | Descripción larga                                     |
 | `capacidad`   | NUMBER(3)             | No     | `ck_cabanas_capacidad` CHECK `> 0`               | Máximo de personas (regla R2)                         |
 | `valor_noche` | NUMBER(10,2)          | No     | `ck_cabanas_valor` CHECK `>= 0`                  | Tarifa por noche                                      |
-| `activo`      | NUMBER(1)             | No     | `ck_cabanas_activo` CHECK `IN (0, 1)`, DEFAULT 1 | 1 = disponible para reservar, 0 = fuera de servicio   |
+| `activa`      | NUMBER(1)             | No     | `ck_cabanas_activa` CHECK `IN (0, 1)`, DEFAULT 1 | 1 = disponible para reservar, 0 = fuera de servicio   |
 
 
 ## servicios_extra

@@ -18,18 +18,18 @@ VALUES ('AAB123456', 'Lucas Fernández Ibarra', 'lucas.fernandez@correo.com.ar',
 INSERT INTO huespedes (documento, nombre, email, telefono, pais)
 VALUES ('C01X00T47', 'Hannah Becker', 'hannah.becker@beispiel.de', '+4915112345678', 'Alemania');
 
--- Cabanas (la Ulmo esta fuera de servicio: activo = 0)
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+-- Cabanas (la Ulmo esta fuera de servicio: activa = 0)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-01', 'Cabaña Coihue', 'Cabaña romántica para dos con vista al bosque y estufa a leña.', 2, 55000, 1);
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-02', 'Cabaña Lenga', 'Cabaña familiar con dos dormitorios, cocina equipada y terraza.', 4, 85000, 1);
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-03', 'Cabaña Alerce', 'Cabaña de tres dormitorios junto al estero, con quincho.', 6, 120000, 1);
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-04', 'Cabaña Canelo', 'Cabaña de dos dormitorios con loft y tinaja privada.', 4, 90000, 1);
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-05', 'Cabaña Araucaria', 'Cabaña grande para grupos, cuatro dormitorios y sala de estar.', 8, 150000, 1);
-INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activo)
+INSERT INTO cabanas (codigo, nombre, descripcion, capacidad, valor_noche, activa)
 VALUES ('CAB-06', 'Cabaña Ulmo', 'Cabaña pequeña para dos, en mantención por reparación de techumbre.', 2, 60000, 0);
 
 -- Servicios adicionales
