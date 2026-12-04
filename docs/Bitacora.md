@@ -64,3 +64,19 @@ adaptadores/seguridad.py, application/use_cases/detalle_servicio_use_cases.py co
 - **Reflexion Final** 
 -Creacion de entidad principal con detalle transaccional, Reglas de negocio integradas en casos de uso, Panel de administracion y usuarios, separados por rol y verificados con con cookie HttpOnly y CSRF; mejorar entendimiento de como se integran
 -Mejorar la integracion de los distintos campos a la hora de ingresar cabanas, huespedes o servicios extra nuevos, para separarlos de un usuario de recepcion comun a un administrador 
+
+
+## Semana 4 ·  Modificaciones Cierre Nota 1
+### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
+
+- **Que se hizo** 
+-Se agrego docs/Modelo_ER.md
+-Se pulieron los imports de reserva y detalle_servicio; estaban mal redactados 
+
+- **Archivos** docs/Modelo_ER.md , infrastructure/repositories/__init__.py
+
+- **Problemas** mala redaccion y falta del MER
+
+- **Soluciones** arreglo del init de los repositorios en infraestructura y se completa lo solicitado del MER
+
+- **Reflexion Final** Revision constante de los inits 
