@@ -73,7 +73,7 @@ class Command(BaseCommand):
                 usuario.set_password(opciones["password"])
             usuario.is_staff = True  # necesario para entrar al panel /admin/
             usuario.save()
-            usuario.groups.set([Group.objects.get(name=rol)])
+            usuario.groups.set([Group.objects.get(name=rol)])   
             if opciones["verbosity"] > 0:
                 self.stdout.write(f"Usuario «{username}» ({rol}) {'creado' if creado else 'ya existia'}.")
         if opciones["verbosity"] > 0:
