@@ -61,8 +61,6 @@ password: Bosque2026!
 
 (Si no funciona, provisionalmente usar el siguiente)
 python manage.py createsuperuser
-	usuario: user
-	password: 1234
 
 python manage.py runserver
 
