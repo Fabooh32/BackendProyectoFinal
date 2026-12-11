@@ -9,12 +9,16 @@ Tres grupos:
 """
 
 
+# Atributo opcional `campo`: nombre del dato que causo el error. La capa de
+# adaptadores lo copia al JSON de error ({"campo": "documento"}); si no hay, va null.
+
+
 class NoEncontradoError(Exception):
     """El registro pedido no existe -> Error 404"""
 
 
 class DuplicadoError(Exception):
-    """Un dato que debe ser unico ya esta usado -> Error 400"""
+    """Un dato que debe ser unico ya esta usado -> Error 409 (conflicto con lo que ya existe)"""
 
 
 class ReglaNegocioError(Exception):
@@ -31,11 +35,11 @@ class HuespedNoEncontradoError(NoEncontradoError):
 
 class DocumentoDuplicadoError(DuplicadoError):
     """Ya hay un huesped con ese RUT o pasaporte."""
-
+    campo = "documento"
 
 class EmailDuplicadoError(DuplicadoError):
-    pass
-
+    """Ya hay un huesped con ese correo electronico."""
+    campo = "email"
 
 class HuespedConReservasError(ReglaNegocioError):
     """No se borra un huesped que tiene reservas."""
@@ -47,7 +51,7 @@ class CabanaNoEncontradaError(NoEncontradoError):
 
 
 class CodigoCabanaDuplicadoError(DuplicadoError):
-    pass
+    campo = "codigo"
 
 
 class CabanaConReservasError(ReglaNegocioError):
@@ -64,7 +68,7 @@ class ServicioNoEncontradoError(NoEncontradoError):
 
 
 class NombreServicioDuplicadoError(DuplicadoError):
-    pass
+    campo = "nombre"
 
 
 class ServicioEnUsoError(ReglaNegocioError):
@@ -78,15 +82,15 @@ class ReservaNoEncontradaError(NoEncontradoError):
 
 class FechasCruzadasError(ReglaNegocioError):
     """R1: la cabana ya tiene una reserva no cancelada en esas fechas."""
-
+    campo = "fecha_llegada"
 
 class CapacidadExcedidaError(ReglaNegocioError):
     """R2: hay mas personas que la capacidad de la cabana."""
-
+    campo = "n_personas"
 
 class EstadiaMinimaError(ReglaNegocioError):
     """R3: la estadia no llega al minimo de 2 noches."""
-
+    campo = "fecha_salida"
 
 class ReservaInvalidaError(ReglaNegocioError):
     """Fechas invertidas, servicio repetido en la misma reserva..."""
@@ -94,7 +98,7 @@ class ReservaInvalidaError(ReglaNegocioError):
 
 class CambioEstadoInvalidoError(ReglaNegocioError):
     """Transicion de estado no permitida (por ejemplo, cancelada -> confirmada)."""
-
+    campo = "estado"
 
 class ReservaNoEliminableError(ReglaNegocioError):
     """Solo se pueden eliminar reservas en estado pendiente."""

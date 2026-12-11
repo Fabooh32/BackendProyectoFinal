@@ -1,0 +1,1198 @@
+{
+  "info": {
+    "name": "Cabañas Bosque Nativo · API (Anexo B)",
+    "description": "Ejecutar en orden. Variables: base_url y las que se llenan solas (token, ids). Con el servidor en marcha: python manage.py runserver. Si usas cookie en vez de token, agrega el header X-CSRFToken a POST/PUT/PATCH/DELETE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 · Listar sin sesión → 401",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 401', function(){ pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/huespedes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "huespedes"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "02 · Login con clave mala → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 400', function(){ pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/login/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin_bosque\",\n  \"password\": \"mala\"\n}"
+        }
+      }
+    },
+    {
+      "name": "02 · Login correcto → 200 (cookie) y guarda token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token"
+          ],
+          "query": []
+        },
+        "description": "Para Postman se usa /api/token/ (token en el JSON). En el navegador se usa /api/auth/login/ (cookie HttpOnly).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin_bosque\",\n  \"password\": \"Bosque2026!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "03 · Quién soy (usuario y rol) → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('trae rol', ()=>pm.expect(pm.response.json().rol).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/me/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "04 · Crear huésped → 201",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('huesped_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/huespedes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "huespedes"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"documento\": \"15234567-4\",\n  \"nombre\": \"María Fuentes\",\n  \"email\": \"maria@mail.cl\",\n  \"pais\": \"Chile\"\n}"
+        }
+      }
+    },
+    {
+      "name": "04 · Crear cabaña → 201",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('cabana_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"CAB-02\",\n  \"nombre\": \"Lenga\",\n  \"capacidad\": 4,\n  \"valor_noche\": 85000\n}"
+        }
+      }
+    },
+    {
+      "name": "04 · Crear servicio Tinaja → 201",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('servicio1_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/servicios-extra/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "servicios-extra"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Tinaja\",\n  \"precio\": 35000\n}"
+        }
+      }
+    },
+    {
+      "name": "04 · Crear servicio Leña → 201",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('servicio2_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/servicios-extra/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "servicios-extra"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Leña\",\n  \"precio\": 8000\n}"
+        }
+      }
+    },
+    {
+      "name": "05 · Campo inválido (capacidad 0, valor negativo) → 400 con campo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 400', function(){ pm.response.to.have.status(400); });",
+              "pm.test('indica campo', ()=>pm.expect(pm.response.json().campo).to.exist);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"CAB-99\",\n  \"nombre\": \"X\",\n  \"capacidad\": 0,\n  \"valor_noche\": -1\n}"
+        }
+      }
+    },
+    {
+      "name": "05 · Campo vacío (nombre) → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 400', function(){ pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/huespedes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "huespedes"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"documento\": \"16789012-1\",\n  \"nombre\": \"\",\n  \"email\": \"b@mail.cl\",\n  \"pais\": \"Chile\"\n}"
+        }
+      }
+    },
+    {
+      "name": "06 · Duplicado (mismo RUT) → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });",
+              "pm.test('campo documento', ()=>pm.expect(pm.response.json().campo).to.eql('documento'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/huespedes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "huespedes"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"documento\": \"15234567-4\",\n  \"nombre\": \"María Fuentes\",\n  \"email\": \"maria@mail.cl\",\n  \"pais\": \"Chile\"\n}"
+        }
+      }
+    },
+    {
+      "name": "07 · Id inexistente → 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 404', function(){ pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/99999/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas",
+            "99999"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "08 · Listado con búsqueda, filtro y página 2 → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('paginado', ()=>pm.expect(pm.response.json()).to.have.property('results'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/?buscar=cab&capacidad_min=1&page=1&page_size=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas"
+          ],
+          "query": [
+            {
+              "key": "buscar",
+              "value": "cab"
+            },
+            {
+              "key": "capacidad_min",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "5"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "09 · Actualizar cabaña (PATCH) → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/{{cabana_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas",
+            "{{cabana_id}}"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor_noche\": 90000\n}"
+        }
+      }
+    },
+    {
+      "name": "10 · Crear reserva con 2 servicios → 201 (detalles anidados)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('reserva_id', pm.response.json().id);",
+              "pm.test('2 detalles', ()=>pm.expect(pm.response.json().detalles.length).to.eql(2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped_id\": \"{{huesped_id}}\",\n  \"cabana_id\": \"{{cabana_id}}\",\n  \"fecha_llegada\": \"2026-12-10\",\n  \"fecha_salida\": \"2026-12-13\",\n  \"n_personas\": 3,\n  \"detalles\": [\n    {\n      \"servicio_id\": \"{{servicio1_id}}\",\n      \"cantidad\": 2\n    },\n    {\n      \"servicio_id\": \"{{servicio2_id}}\",\n      \"cantidad\": 4\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "11 · R1 cruce de fechas → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped_id\": \"{{huesped_id}}\",\n  \"cabana_id\": \"{{cabana_id}}\",\n  \"fecha_llegada\": \"2026-12-11\",\n  \"fecha_salida\": \"2026-12-14\",\n  \"n_personas\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "11 · R2 capacidad excedida → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped_id\": \"{{huesped_id}}\",\n  \"cabana_id\": \"{{cabana_id}}\",\n  \"fecha_llegada\": \"2027-01-10\",\n  \"fecha_salida\": \"2027-01-13\",\n  \"n_personas\": 9\n}"
+        }
+      }
+    },
+    {
+      "name": "11 · R3 estadía mínima (1 noche) → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped_id\": \"{{huesped_id}}\",\n  \"cabana_id\": \"{{cabana_id}}\",\n  \"fecha_llegada\": \"2027-02-01\",\n  \"fecha_salida\": \"2027-02-02\",\n  \"n_personas\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "12 · Cambio de estado permitido (confirmar) → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{reserva_id}}"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"confirmada\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12 · Cambio de estado NO permitido (volver a pendiente) → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{reserva_id}}"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"pendiente\"\n}"
+        }
+      }
+    },
+    {
+      "name": "13 · Acción reservada: eliminar con rol recepcionista → 403 (usar token de recepcion_bosque)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 403', function(){ pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservas/{{reserva_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "{{reserva_id}}"
+          ],
+          "query": []
+        },
+        "description": "Antes: cambiar la variable token por el de recepcion_bosque (POST /api/token/ con ese usuario). Tambien: PATCH estado=cancelada sobre una reserva confirmada → 403."
+      }
+    },
+    {
+      "name": "14 · Borrar un registro en uso → 409",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 409', function(){ pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/cabanas/{{cabana_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "cabanas",
+            "{{cabana_id}}"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "14 · Borrar un registro libre → 204 (servicio sin uso: crear otro y borrarlo)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 201', function(){ pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('servicio_libre_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/servicios-extra/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "servicios-extra"
+          ],
+          "query": []
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Desayuno\",\n  \"precio\": 9000\n}"
+        }
+      }
+    },
+    {
+      "name": "14 ·   ↳ Borrar servicio libre → 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 204', function(){ pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/servicios-extra/{{servicio_libre_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "servicios-extra",
+            "{{servicio_libre_id}}"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "15 · Reporte de ocupación por cabaña (mes) → 200",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('lista de cabañas', ()=>pm.expect(pm.response.json().cabanas).to.be.an('array'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reportes/ocupacion/?mes=12-2026",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reportes",
+            "ocupacion"
+          ],
+          "query": [
+            {
+              "key": "mes",
+              "value": "2026-12"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "16 · Cerrar sesión → 204",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 204', function(){ pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/logout/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "17 · Listar después de cerrar sesión → 401",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Estado 401', function(){ pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/huespedes/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "huespedes"
+          ],
+          "query": []
+        },
+        "description": ""
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "huesped_id",
+      "value": ""
+    },
+    {
+      "key": "cabana_id",
+      "value": ""
+    },
+    {
+      "key": "servicio1_id",
+      "value": ""
+    },
+    {
+      "key": "servicio2_id",
+      "value": ""
+    },
+    {
+      "key": "servicio_libre_id",
+      "value": ""
+    },
+    {
+      "key": "reserva_id",
+      "value": ""
+    }
+  ]
+}

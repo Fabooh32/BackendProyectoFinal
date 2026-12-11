@@ -28,3 +28,4 @@ from .detalle_servicio_use_cases import (
     ListarDetallesUseCase, ObtenerDetalleUseCase, AgregarDetalleUseCase,
     ActualizarDetalleUseCase, EliminarDetalleUseCase,
 )
+from .reporte_use_cases import ObtenerReporteOcupacionUseCase

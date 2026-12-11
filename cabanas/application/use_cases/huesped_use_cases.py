@@ -1,10 +1,11 @@
 """Casos de uso de Huesped. Aqui no se sabe COMO se guardan los datos,
 solo el contrato (HuespedRepository) lo aplica (en teoria)."""
 
-from typing import List
+from typing import List, Optional
 
 from cabanas.domain.entities import Huesped
 from cabanas.domain.repositories import HuespedRepository
+from ._filtros import coincide
 from cabanas.application.exceptions import (
     DocumentoDuplicadoError, EmailDuplicadoError,
     HuespedNoEncontradoError, HuespedConReservasError,
@@ -31,8 +32,15 @@ class ListarHuespedesUseCase:
     def __init__(self, repo: HuespedRepository):
         self.repo = repo
 
-    def ejecutar(self) -> List[Huesped]:
-        return self.repo.listar()
+    def ejecutar(self, buscar: Optional[str] = None, pais: Optional[str] = None) -> List[Huesped]:
+        """`buscar` mira documento, nombre y email; `pais` filtra por pais exacto.
+        Se filtra en Python sobre repo.listar(): es simple y suficiente para el
+        tamano de este complejo (ver docs/Bitacora.md)."""
+        return [
+            h for h in self.repo.listar()
+            if coincide(buscar, h.documento, h.nombre, h.email)
+            and (not pais or h.pais.lower() == pais.strip().lower())
+        ]
 
 
 class ObtenerHuespedUseCase:

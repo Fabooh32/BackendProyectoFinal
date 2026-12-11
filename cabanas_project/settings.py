@@ -175,6 +175,16 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Siempre JSON (sin la pantalla HTML navegable de DRF)
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    # Todos los errores con el mismo formato JSON {codigo, mensaje, campo}
+    "EXCEPTION_HANDLER": "cabanas.adaptadores.errores.manejador_de_errores",
+    # Paginacion de los listados: ?page=2&page_size=5
+    "DEFAULT_PAGINATION_CLASS": "cabanas.adaptadores.paginacion.PaginacionEstandar",
+    "PAGE_SIZE": 10,
+    # Dinero como numero en el JSON (por defecto DRF lo manda como texto)
+    "COERCE_DECIMAL_TO_STRING": False,
 }
 
 # ------------------------------------------------------------------

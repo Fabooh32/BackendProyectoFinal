@@ -80,3 +80,27 @@ adaptadores/seguridad.py, application/use_cases/detalle_servicio_use_cases.py co
 - **Soluciones** arreglo del init de los repositorios en infraestructura y se completa lo solicitado del MER
 
 - **Reflexion Final** Revision constante de los inits 
+
+
+# ** -------------------  POST-NOTA 1  ------------------------ **
+
+## Semana 5 ·  API RESTful
+### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
+
+- **Que se hizo** 
+-Se crearon los serializers de entrada y salida de las 5 entidades para validar los datos, y así evitar que datos incorrectos llegen a la base de datos
+-Se añadieron las views de manejo de errores, la paginacion y permisos por rol definidos en la creacion de roles
+-init de /serializers para validar formato y armar el doc JSON 
+-Vistas protegidas con TokenAuthentication
+-Se actualizo reserva_repository.py
+-Se añadieron los estados de las acciones para Admin
+-Todos los errores en mismo formato JSON gracias a cabanas_proyect/auth_views.py
+-Autenticacion por token para toda la api por medio de cabanas_proyect/settings.py (REST_FRAMEWORK y manejadord de errores "EXCEPTION_HANDLER" paginacion )
+
+- **Archivos** adaptadores/serializers, adaptadores/views, application/use_cases, domain/repositories/reserva_repository.py, migrations/admin.py, cabanas_proyect/auth_views.py y cabanas_proyect/settings.py
+
+- **Problemas** el endpoint de reporte solicitado (reporte_use_cases.py) y la colección de Postman en docs  (válidos formatos de año y mes: 2026-01 a 2026-12)
+
+- **Soluciones** Se consulto a la IA para entender como funciona el endpoint del reporte y generar una estructura ordenada/legible y se le consulto por el formato de la coleccion de Postman para una mejor organizacion (en desarrollo y se prevee su modificacion para la semana 6)
+
+- **Reflexion Final** Serializers de entrada y salida para las cinco entidades, con validacion, formato; listados con búsqueda, filtro y paginación integradas

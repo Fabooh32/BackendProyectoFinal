@@ -56,7 +56,8 @@ class LoginView(APIView):
     def post(self, request):
         serializer = AuthTokenSerializer(data=request.data, context={"request": request})
         if not serializer.is_valid():
-            return Response({"detail": "Usuario o contraseña incorrectos."},
+            # Mismo formato de error que el resto de la API (ver adaptadores/errores.py)
+            return Response({"codigo": "credenciales_invalidas", "mensaje": "Usuario o contraseña incorrectos.", "campo": None},
                             status=status.HTTP_400_BAD_REQUEST)
 
         user = serializer.validated_data["user"]

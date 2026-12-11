@@ -1,9 +1,11 @@
 """Casos de uso de ServicioExtra."""
 
-from typing import List
+from decimal import Decimal
+from typing import List, Optional
 
 from cabanas.domain.entities import ServicioExtra
 from cabanas.domain.repositories import ServicioExtraRepository
+from ._filtros import coincide
 from cabanas.application.exceptions import (
     ServicioNoEncontradoError, NombreServicioDuplicadoError, ServicioEnUsoError,
 )
@@ -19,8 +21,13 @@ class ListarServiciosExtraUseCase:
     def __init__(self, repo: ServicioExtraRepository):
         self.repo = repo
 
-    def ejecutar(self) -> List[ServicioExtra]:
-        return self.repo.listar()
+    def ejecutar(self, buscar: Optional[str] = None, precio_max: Optional[Decimal] = None) -> List[ServicioExtra]:
+        """`buscar` mira nombre y descripcion; `precio_max` deja los que cuestan hasta ese valor."""
+        return [
+            s for s in self.repo.listar()
+            if coincide(buscar, s.nombre, s.descripcion)
+            and (precio_max is None or s.precio <= precio_max)
+        ]
 
 
 class ObtenerServicioExtraUseCase:

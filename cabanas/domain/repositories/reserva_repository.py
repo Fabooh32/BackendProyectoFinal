@@ -1,10 +1,11 @@
 """Puerto de salida para Reserva (incluye sus detalles).
 
-Hoy solo se define el contrato; su implementacion y sus casos de uso
-llegan junto con la entidad principal al ser una entidad que depende de otros como DetalleServicio."""
+Contrato que usan los casos de uso de la entidad principal; la
+implementacion con Django/Oracle esta en infrastructure/repositories/."""
 
 from abc import ABC, abstractmethod
 from datetime import date
+from decimal import Decimal
 from typing import List, Optional
 
 from cabanas.domain.entities import Reserva
@@ -13,7 +14,8 @@ from cabanas.domain.entities import Reserva
 class ReservaRepository(ABC):
 
     @abstractmethod
-    def listar(self) -> List[Reserva]:
+    def listar(self, estado: Optional[str] = None) -> List[Reserva]:
+        """Todas las reservas (con sus detalles); si se da `estado`, solo las de ese estado."""
         ...
 
     @abstractmethod
@@ -37,6 +39,11 @@ class ReservaRepository(ABC):
 
     @abstractmethod
     def cambiar_estado(self, reserva: Reserva, nuevo_estado: str) -> Reserva:
+        ...
+
+    @abstractmethod
+    def actualizar_total(self, reserva_id: int, total: Decimal) -> None:
+        """Guarda el nuevo total (se usa al agregar/quitar lineas de servicio)."""
         ...
 
     @abstractmethod

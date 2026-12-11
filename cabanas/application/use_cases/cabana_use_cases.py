@@ -1,9 +1,10 @@
 """Casos de uso de Cabana."""
 
-from typing import List
+from typing import List, Optional
 
 from cabanas.domain.entities import Cabana
 from cabanas.domain.repositories import CabanaRepository
+from ._filtros import coincide
 from cabanas.application.exceptions import (
     CabanaNoEncontradaError, CodigoCabanaDuplicadoError, CabanaConReservasError,
 )
@@ -19,9 +20,15 @@ class ListarCabanasUseCase:
     def __init__(self, repo: CabanaRepository):
         self.repo = repo
 
-    def ejecutar(self) -> List[Cabana]:
-        return self.repo.listar()
-
+    def ejecutar(self, buscar: Optional[str] = None, activa: Optional[bool] = None, capacidad_min: Optional[int] = None) -> List[Cabana]:
+        """`buscar` mira codigo, nombre y descripcion; `activa` filtra en servicio / fuera
+        de servicio; `capacidad_min` deja las que admiten al menos esa cantidad de personas."""
+        return [
+            c for c in self.repo.listar()
+            if coincide(buscar, c.codigo, c.nombre, c.descripcion)
+            and (activa is None or c.activa == activa)
+            and (capacidad_min is None or c.capacidad >= capacidad_min)
+        ]
 
 class ObtenerCabanaUseCase:
     def __init__(self, repo: CabanaRepository):
@@ -32,7 +39,6 @@ class ObtenerCabanaUseCase:
         if cabana is None:
             raise CabanaNoEncontradaError(f"No existe una cabaña con id {cabana_id}")
         return cabana
-
 
 class CrearCabanaUseCase:
     def __init__(self, repo: CabanaRepository):
