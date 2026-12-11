@@ -49,7 +49,7 @@ python manage.py runserver
 Para crear los roles de admin_bosque/recepcion_bosque 
 (ambos tiene la misma clave para el contexto academico = Bosque2026! ):
 
-python manage.py crear_roles
+Ejecutar: python manage.py crear_roles
 
 usuario: admin_bosque
 password: Bosque2026!
