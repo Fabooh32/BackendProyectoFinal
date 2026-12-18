@@ -1,7 +1,7 @@
 """
 Vistas de sesion para el navegador (ver autenticacion.py):
     GET  /api/auth/csrf/    -> {"csrfToken": "..."} (y cookie csrftoken)
-    POST /api/auth/login/   -> {"username", "rol", ...} (y cookie HttpOnly con el token)
+    POST /api/auth/login/   -> {"username", "rol", "permisos", ...} (y cookie HttpOnly con el token)
     GET  /api/auth/me/      -> quien soy y con que rol (401 si no hay sesion)
     POST /api/auth/logout/  -> 204, borra el token y la cookie
 """
@@ -36,6 +36,11 @@ def _datos_usuario(usuario):
         "username": usuario.username,
         "nombre": usuario.get_full_name() or usuario.username,
         "rol": obtener_rol(usuario),  # administrador | recepcionista | null
+        # Permisos de la app cabanas, ej. "add_huespedmodel". El frontend los usa SOLO para
+        # mostrar u ocultar botones; quien realmente decide es el backend (403).
+        "permisos": sorted(
+            p.split(".", 1)[1] for p in usuario.get_all_permissions() if p.startswith("cabanas.")
+        ),
     }
 
 

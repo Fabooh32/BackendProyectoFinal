@@ -1,4 +1,4 @@
-# Resumen general para levantar el proyecto
+# Resumen general para levantar el proyecto: PARTE BACKEND (una terminal para el Back)
 1. Crear entorno: python -m venv entorno
 2. Habilitar scripts (debe verse (entorno)): Set-ExecutionPolicy -Scope Process RemoteSigned; entorno\Scripts\activate ó .\entorno\Scripts\Activate.ps1
 3. Instalar las dependencias: pip install -r requirements.txt
@@ -8,7 +8,13 @@
 7. Inspeccionar la base de datos: python manage.py inspectdb --database negocio cabanas detalle_servicio huespedes reservas servicios_extra
 8. Migrar modelo de datos (omitidos los 5 de SQL con managed: False): python manage.py migrate
 9. Crear admin/recepcion: python manage.py crear_roles
+10. Ejecutar python manage.py runserver para levantar el Backend
 
+# Resumen general para levantar el proyecto: PARTE FRONTEND (otra terminal para ejecutar el Front)
+1. cd frontend
+2. Ejecutar: npm run dev
+3. Abrir la direccion mostrada http://localhost:5173 con CTRL + Click Izq.
+	-En caso de querer apagarlo, ejecutar CTRL + C
 
 # Guia Paso a Paso para levantar el backend de cabanas
 

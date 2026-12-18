@@ -12,6 +12,7 @@ transaccion, y "actualizar" es cambiar de estado. Eliminar solo se permite
 en el estado inicial (pendiente).
 """
 
+from datetime import date
 from typing import List, Optional
 
 from cabanas.domain.entities import (
@@ -32,12 +33,26 @@ class ListarReservasUseCase:
     def __init__(self, repo: ReservaRepository):
         self.repo = repo
 
-    def ejecutar(self, estado: Optional[str] = None) -> List[Reserva]:
+    def ejecutar(
+        self, estado: Optional[str] = None, cabana_id: Optional[int] = None,
+        huesped_id: Optional[int] = None, desde: Optional[date] = None,
+        hasta: Optional[date] = None,
+    ) -> List[Reserva]:
+        """Filtros opcionales: estado, cabana, huesped y un rango de fechas
+        (`desde`/`hasta` dejan las reservas cuya estadia toca ese rango)."""
         if estado is not None and estado not in ESTADOS_RESERVA:
             raise ReservaInvalidaError(
                 f"Estado desconocido: {estado}. Use uno de: {', '.join(ESTADOS_RESERVA)}"
             )
-        return self.repo.listar(estado)
+        if desde and hasta and hasta < desde:
+            raise ReservaInvalidaError("La fecha «hasta» no puede ser anterior a «desde»")
+        return [
+            r for r in self.repo.listar(estado)
+            if (cabana_id is None or r.cabana_id == cabana_id)
+            and (huesped_id is None or r.huesped_id == huesped_id)
+            and (desde is None or r.fecha_salida > desde)
+            and (hasta is None or r.fecha_llegada <= hasta)
+        ]
 
 
 class ObtenerReservaUseCase:

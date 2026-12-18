@@ -60,7 +60,6 @@ adaptadores/seguridad.py, application/use_cases/detalle_servicio_use_cases.py co
 -Se consulto a la IA para obtencion de informacion junto con entendimiento de conceptos de los estados transaccionales y poder separar permisos de caracter critico de un administrador del sistema, y un usuario (recepcionista en este caso), estableciendo los estados transaccionales de la reserva realizada por cada tipo de usuario, lo que permitio crear la separacion de roles por de "administrador" y "recepcionista" (adaptadores/seguridad.py) con la carpeta para administrarlos junto con las entidades (migrations/admin.py, migrations/models.py); management/commands/crear_roles.py y las vistas en cabanas_project/auth_views con cookie HttpOnly y CSRF, asegurando integridad basica.
 -Se elimino la hora de registro, ya que al ser un dato poco relevante a la hora de la creacion del huesped en la base de datos, este solo toma importancia cuando se nesecita realizar por parte del administrador una auditoria o mantenimiento de esta; aun se esta resolviendo de como implementar de mejor manera para efectos de control interno de cabanas bosque nativo
 
-
 - **Reflexion Final** 
 -Creacion de entidad principal con detalle transaccional, Reglas de negocio integradas en casos de uso, Panel de administracion y usuarios, separados por rol y verificados con con cookie HttpOnly y CSRF; mejorar entendimiento de como se integran
 -Mejorar la integracion de los distintos campos a la hora de ingresar cabanas, huespedes o servicios extra nuevos, para separarlos de un usuario de recepcion comun a un administrador 
@@ -104,3 +103,52 @@ adaptadores/seguridad.py, application/use_cases/detalle_servicio_use_cases.py co
 - **Soluciones** Se consulto a la IA para entender como funciona el endpoint del reporte y generar una estructura ordenada/legible y se le consulto por el formato de la coleccion de Postman para una mejor organizacion (en desarrollo y se prevee su modificacion para la semana 6)
 
 - **Reflexion Final** Serializers de entrada y salida para las cinco entidades, con validacion, formato; listados con búsqueda, filtro y paginación integradas
+
+
+## Semana 6 ·   Frontend completo con React + Vite 
+### Alumno: _[Fabian Hernandez]_  Usuario Git:_[Fabooh32]_
+
+- **Que se hizo** 
+-Se actualizo BackendProyectoFinal\cabanas\application\use_cases\reserva_use_cases.py para listar las reservas
+-Se modifico BackendProyectoFinal\cabanas_project\auth_views.py para fijar los roles y permisos por usuario; autenticacion por RBAC que se decide en el Backend
+-Se creo el Frontend con React + Vite con las pantallas para las distintas rutas y proteccion de estas a travez de una sesion activa
+-Conexion con la API Django usando la variable VITE_API_URL (por defecto se dejo http://localhost:8000)
+-Pantallas de mantencion para las clases maestras en BackendProyectoFinal\frontend\src\config\maestras.js
+-Cliente de API para centralizar las peticiones con sus respuestas y estados
+-Visualizacion de operaciones CRUD, con filtros y estados
+-Reporte general de estados
+-Componentes reutilizables en las distintas pantallas de mantecion de las clases maestras
+
+- **Archivos**
+Se agregaron/modificaron los siguientes archivos:
+
+BackendProyectoFinal\cabanas\application
+BackendProyectoFinal\cabanas_project\auth_views.py
+BackendProyectoFinal\frontend
+BackendProyectoFinal\frontend\src
+BackendProyectoFinal\frontend\src\api
+BackendProyectoFinal\frontend\src\auth
+BackendProyectoFinal\frontend\src\components
+BackendProyectoFinal\frontend\src\config
+BackendProyectoFinal\frontend\src\pages
+BackendProyectoFinal\frontend\src\App.jsx
+BackendProyectoFinal\frontend\src\main.jsx
+BackendProyectoFinal\frontend\src\styles.css
+BackendProyectoFinal\frontend\src\util.js
+BackendProyectoFinal\frontend\.env.example
+BackendProyectoFinal\frontend\.gitignore
+BackendProyectoFinal\frontend\eslint.config.js
+
+- **Problemas**
+-Hubieron contratiempos y muchas complicaciones para poder ejecutar las consultas por filtro a las entidades maestras de Reservas y Reporte, y obtener una visualizacion 
+que se entendiera; al iniciar sesion solo se veia "Cerrar Sesion" y las modificaciones arrojaban error 500, por un error en el modelo de datos ingresado en el Frontend
+-Problemas de formato del reporte: el Frontend mostraba el formato de fecha como AAAA-MM y Backend lo enviaba como MM-AAAA
+
+- **Soluciones**
+-Se consulto a la IA de como poder solucionar las constantes respuestas de error 500, donde Reservas y Reporte no se podia obtener una visualizacion adecuada a travez del navegador, resultado en falta de funcionalidades y acciones de cada una, logrando establecer que el problema era "ListarReservasUseCase" llama al caso de uso con los filtros cabana_id, huesped_id . para completar la consulta apropiadamente
+-Se movio la URL de la API de Django al Frontend para poder genera la conexion entre el Front y la API
+-Tambien se consulto a la IA para generar una vista apropiada para Reserva(/Detalle, /Nueva,), reservas y reporte, ya que las vistas en fase de pruebas no se generan bien o ocurrian demasiados errores por falta de compresion
+
+- **Reflexion Final**
+-Dificultades generales para lograr la intercomunicion de los componentes (Front, Back y Base de datos). Con problemas generales (como el generado en un momento por nombres de columnas como "activa" y "activo"); todo ello resulto en desajustes constantes que se deben ir corrigiendo y documentando, para si poder lograr que aunque sean componentes separados, se comuniquen y funcionen entre si, con una estrucutra mas limpia.
+-Utilidad en leer los errores desde F12-> pestaña "Red" para encontrar que componentes estan fallando y rectificarlos, generando la seguridad desde el diseño de proyecto, hasta su despliegue
