@@ -12,8 +12,9 @@
 
 # Resumen general para levantar el proyecto: PARTE FRONTEND (otra terminal para ejecutar el Front)
 1. cd frontend
-2. Ejecutar: npm run dev
-3. Abrir la direccion mostrada http://localhost:5173 con CTRL + Click Izq.
+2. npm install
+3. Ejecutar: npm run dev
+4. Abrir la direccion mostrada http://localhost:5173 con CTRL + Click Izq.
 	-En caso de querer apagarlo, ejecutar CTRL + C
 
 # Guia Paso a Paso para levantar el backend de cabanas
